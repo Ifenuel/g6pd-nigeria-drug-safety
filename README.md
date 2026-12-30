@@ -23,6 +23,7 @@ The main data sources are:
 - About 26.7% of Esan and 32.9% of Yoruba females were predicted heterozygous, with a variable phenotype that needs quantitative enzyme testing.
 - In gnomAD African populations, other deficient variants were rare and together added about 0.45% to 0.67% to the deficient allele frequency.
 - The drug map follows CPIC: standard-dose primaquine, tafenoquine, rasburicase, dapsone, methylene blue, pegloticase and toluidine blue are high risk in deficient people; single low-dose primaquine for P. falciparum is low risk and can be used without testing.
+- A clinic pathway turns the drug map into a testing flow, and Table 4 gives expected group counts per 100,000 people for planning.
 
 ## Files
 
@@ -31,7 +32,8 @@ The main data sources are:
 - `data/population_summary.csv`: allele frequencies, confidence intervals and predicted genotype proportions.
 - `data/comparisons.csv`: Fisher exact comparisons between populations.
 - `scripts/analysis.py`: allele frequencies, confidence intervals, genotype projections and statistical comparisons from `variant_table.csv`.
-- `scripts/make_figures.py`: creates the three manuscript figures from the CSV tables.
+- `scripts/make_figures.py`: creates the first three manuscript figures from the CSV tables.
+- `scripts/make_decision_figure.py`: creates the clinic pathway figure directly from the CPIC risk groups.
 - `requirements.txt`: Python packages needed for the scripts.
 
 ## Reproducing the analysis
@@ -41,6 +43,7 @@ From the repository root:
 ```bash
 python3 scripts/analysis.py
 python3 scripts/make_figures.py
+python3 scripts/make_decision_figure.py
 ```
 
 The scripts require Python 3 with matplotlib and numpy. The figures are written to `figures/`.
