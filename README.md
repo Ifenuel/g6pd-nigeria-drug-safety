@@ -1,4 +1,4 @@
-# G6PD variants and drug safety in Nigerian populations
+# G6PD testing before oxidant drugs in Nigeria: a genotype-guided decision map
 
 This repository contains the data, analysis code and manuscript for my study of G6PD variants in Nigerian populations and their implications for drug safety.
 
@@ -51,4 +51,4 @@ The genotype proportions assume Hardy-Weinberg equilibrium, a 1:1 sex ratio and 
 
 ## Citation
 
-Awoyo, E. I. (2026). *G6PD variants and drug safety in Nigerian populations: A genotype-guided map for primaquine, rasburicase and other oxidant drugs*. https://github.com/Ifenuel/g6pd-nigeria-drug-safety
+Awoyo, E. I. (2026). *G6PD testing before oxidant drugs in Nigeria: A genotype-guided decision map*. https://github.com/Ifenuel/g6pd-nigeria-drug-safety

@@ -29,47 +29,53 @@ def wilson(k,n,z=1.959963984540054):
     h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den
     return max(0,c-h), min(1,c+h)
 
-# ---------------- Figure 1: allele frequency -----------------
-labels=['Esan\n(ESN)','Yoruba\n(YRI)','Nigerian\npooled','1000G\nAFR','gnomAD\nAFR exome','gnomAD\nAFR genome']
+# ---------------- Figure 1: allele frequency forest plot -----------------
+labels=['Esan (ESN)','Yoruba (YRI)','Nigerian pooled','1000G AFR','gnomAD AFR exome','gnomAD AFR genome']
 counts=[(23,145),(34,164),(57,309),(135,1003),(3458,26398),(3566,30814)]
 freqs=[k/n for k,n in counts]
-errs=[[f-wilson(k,n)[0] for f,(k,n) in zip(freqs,counts)],
-      [wilson(k,n)[1]-f for f,(k,n) in zip(freqs,counts)]]
-fig,ax=plt.subplots(figsize=(5.6,4.0))
-colors=['#2f2f2f','#2f2f2f','#777777','#bdbdbd','#e0e0e0','#e0e0e0']
-hatches=['','','','','///','...']
-for i,(f,e,c,h) in enumerate(zip(freqs,list(zip(*errs)),colors,hatches)):
-    ax.bar(i,f,width=0.62,color=c,edgecolor='black',linewidth=0.9,hatch=h,zorder=1)
-    ax.errorbar(i,f,yerr=[[e[0]],[e[1]]],fmt='none',ecolor='black',elinewidth=1.0,capsize=4,zorder=3)
-    ax.text(i,f+ (e[1])+0.008,f'{f*100:.1f}%',ha='center',va='bottom',fontsize=9.5,color='black')
-ax.set_xticks(range(len(labels))); ax.set_xticklabels(labels)
-ax.set_ylabel('G6PD A- allele frequency (%)')
-ax.set_ylim(0,0.31)
-ax.set_yticks([0,0.05,0.10,0.15,0.20,0.25,0.30])
-ax.set_yticklabels(['0','5','10','15','20','25','30'])
+cis=[wilson(k,n) for k,n in counts]
+y=np.arange(len(labels))[::-1]
+fig,ax=plt.subplots(figsize=(6.6,4.2))
+for i,(lab,(k,n),f,(lo,hi),yy) in enumerate(zip(labels,counts,freqs,cis,y)):
+    ax.plot([lo],[yy],color='black',marker='o',markersize=8 if i<2 else 6,
+            markerfacecolor='black' if i<2 else 'white',markeredgecolor='black',zorder=3)
+    if i==2:
+        ax.plot([f],[yy],marker='D',color='black',markersize=7,zorder=4)
+    ax.plot([lo,hi],[yy,yy],color='black',linewidth=1.1,zorder=2)
+    ax.text(0.352,yy,f"{f*100:.1f}%  ({k:,}/{n:,})",ha='right',va='center',fontsize=9.2,color='black')
+ax.axvline(57/309,color='#888888',linestyle='--',linewidth=0.8,zorder=1)
+ax.set_yticks(y); ax.set_yticklabels(labels,fontsize=10)
+ax.set_xlabel('G6PD A- allele frequency (%)')
+ax.set_xlim(0,0.36)
+ax.set_xticks([0,0.05,0.10,0.15,0.20,0.25,0.30])
+ax.set_xticklabels(['0','5','10','15','20','25','30'])
 ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
-ax.grid(axis='y',linestyle=':',linewidth=0.5,color='#999999',zorder=0)
+ax.grid(axis='x',linestyle=':',linewidth=0.5,color='#999999',zorder=0)
 fig.tight_layout()
 fig.savefig('figures/fig1_a_minus_frequency.png',bbox_inches='tight')
 plt.close(fig)
 
-# ---------------- Figure 2: predicted phenotypes -----------------
+# ---------------- Figure 2: predicted phenotypes dumbbell -----------------
 groups=['Males predicted\ndeficient','Females predicted\nhomozygous deficient','Females predicted\nheterozygous (variable)','All predicted\ndeficient']
 esn=[float(s['ESN']['predicted_deficient_males']),float(s['ESN']['predicted_deficient_females_homozygous']),float(s['ESN']['predicted_heterozygous_females']),float(s['ESN']['predicted_all_deficient'])]
 yri=[float(s['YRI']['predicted_deficient_males']),float(s['YRI']['predicted_deficient_females_homozygous']),float(s['YRI']['predicted_heterozygous_females']),float(s['YRI']['predicted_all_deficient'])]
-x=np.arange(len(groups)); w=0.36
-fig,ax=plt.subplots(figsize=(6.4,4.0))
-ax.bar(x-w/2,[v*100 for v in esn],w,color='#9e9e9e',edgecolor='black',linewidth=0.9,label='Esan (ESN)',zorder=1)
-ax.bar(x+w/2,[v*100 for v in yri],w,color='#3a3a3a',edgecolor='black',linewidth=0.9,hatch='///',label='Yoruba (YRI)',zorder=1)
-for i,(a,b) in enumerate(zip(esn,yri)):
-    ax.text(i-w/2,a*100+0.7,f'{a*100:.1f}',ha='center',va='bottom',fontsize=8.8,color='black')
-    ax.text(i+w/2,b*100+0.7,f'{b*100:.1f}',ha='center',va='bottom',fontsize=8.8,color='black')
-ax.set_xticks(x); ax.set_xticklabels(groups,fontsize=9.5)
-ax.set_ylabel('Proportion of group (%)')
-ax.set_ylim(0,40)
-ax.legend(frameon=False,loc='upper left',fontsize=9.5)
+y=np.arange(len(groups))[::-1]
+fig,ax=plt.subplots(figsize=(6.6,3.8))
+for i,(a,b,yy) in enumerate(zip(esn,yri,y)):
+    ax.plot([a*100,b*100],[yy,yy],color='#888888',linewidth=1.2,zorder=1)
+    ax.plot(a*100,yy,'o',color='#9e9e9e',markeredgecolor='black',markersize=7,zorder=3)
+    ax.plot(b*100,yy,'s',color='black',markersize=7,zorder=4)
+    ax.text(a*100,yy+0.16,f'{a*100:.1f}',ha='center',va='bottom',fontsize=8.8,color='black')
+    ax.text(b*100,yy+0.16,f'{b*100:.1f}',ha='center',va='bottom',fontsize=8.8,color='black')
+ax.plot([],[],'o',color='#9e9e9e',markeredgecolor='black',label='Esan (ESN)')
+ax.plot([],[],'s',color='black',label='Yoruba (YRI)')
+ax.set_yticks(y); ax.set_yticklabels(groups,fontsize=9.5)
+ax.set_xlabel('Proportion of group (%)')
+ax.set_xlim(0,40)
+ax.set_ylim(-0.5,len(groups)-0.2)
+ax.legend(frameon=False,loc='upper right',fontsize=9.2)
 ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
-ax.grid(axis='y',linestyle=':',linewidth=0.5,color='#999999',zorder=0)
+ax.grid(axis='x',linestyle=':',linewidth=0.5,color='#999999',zorder=0)
 fig.tight_layout()
 fig.savefig('figures/fig2_predicted_phenotypes.png',bbox_inches='tight')
 plt.close(fig)
