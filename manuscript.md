@@ -132,7 +132,7 @@ The drug recommendations need careful reading. CPIC classifies single low-dose p
 
 This study has limitations. The 1000 Genomes sample includes only Esan and Yoruba populations and is small, with 145 and 164 X chromosomes. gnomAD African exomes and genomes include people of African ancestry from several regions, not only Nigeria, and the African group is broad. I did not have individual-level genotypes or phenotype data, so genotype proportions rely on Hardy-Weinberg assumptions. The 1:1 sex ratio and random mating assumptions are reasonable for population projections but may not hold in every community. ClinVar classifications change over time, and some G6PD variants have conflicting entries. I used the 2023 CPIC guideline and the 2024 WHO classification as the best current sources, but drug risk also depends on dose, indication, infection, other oxidant drugs and individual factors. Finally, I did not measure enzyme activity, so the predicted phenotypes are not clinical diagnoses.
 
-The strengths are the use of open, traceable data, exact counts with confidence intervals, and a direct link from genotype to drug decisions. All data, scripts and figures are available, and the analysis can be rerun when 1000 Genomes or gnomAD releases update. The approach can also be extended to other Nigerian ethnic groups and to other pharmacogenes. Compared with a generic African map, the drug-level framing gives Nigerian clinicians a practical answer: who needs testing before which drug, and where testing can safely be skipped.
+The strengths are the use of open, traceable data, exact counts with confidence intervals, and a direct link from genotype to drug decisions. All data and analysis scripts are available, and the analysis can be rerun when 1000 Genomes or gnomAD releases update. The approach can also be extended to other Nigerian ethnic groups and to other pharmacogenes. Compared with a generic African map, the drug-level framing gives Nigerian clinicians a practical answer: who needs testing before which drug, and where testing can safely be skipped.
 
 In conclusion, G6PD A- drives almost all predicted G6PD deficiency in the two Nigerian populations with public genome data, with about one in eleven Esan and one in eight Yoruba people predicted deficient and about one in four to one in three females heterozygous. High-risk drugs such as standard-dose primaquine, tafenoquine, rasburicase and dapsone require prior testing, while single low-dose primaquine for P. falciparum is low risk. Expanding genomic sampling across Nigerian ethnic groups and linking it to quantitative enzyme testing would make this map more precise and more useful for national drug-safety policy.
 
@@ -142,7 +142,7 @@ In conclusion, G6PD A- drives almost all predicted G6PD deficiency in the two Ni
 
 **Consent for publication.** Not applicable.
 
-**Availability of data and materials.** All data, analysis scripts and figures are available in the public GitHub repository: https://github.com/Ifenuel/g6pd-nigeria-drug-safety
+**Availability of data and materials.** All data and analysis scripts are available in the public GitHub repository: https://github.com/Ifenuel/g6pd-nigeria-drug-safety. The three figures can be regenerated with `scripts/make_figures.py`.
 
 **Code availability.** Analysis and figure scripts are in the same repository under `scripts/`.
 
