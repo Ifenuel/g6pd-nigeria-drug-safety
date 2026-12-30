@@ -1,14 +1,14 @@
-# G6PD testing before oxidant drugs in Nigeria: a genotype-guided decision map
+# G6PD testing before oxidant drugs in Nigeria: a genotype-guided decision map from Esan and Yoruba populations
 
 ## Abstract
 
 **Objective.** Turn public G6PD genotype data into a practical testing map for Nigerian clinicians and malaria programmes, showing which variants matter, how many people are predicted deficient, and which oxidant drugs need prior testing.
 
-**Design and data.** I analysed 1000 Genomes phase 3 Esan (ESN, 145 X chromosomes) and Yoruba (YRI, 164 X chromosomes), the combined African group (AFR, 1,003 X chromosomes), and gnomAD v4 African exomes (26,398 X chromosomes) and genomes (30,814 X chromosomes). I selected G6PD coding and splice variants with pathogenic or likely pathogenic ClinVar entries, added the established A and A- alleles, annotated variants with Ensembl VEP, estimated allele frequencies with Wilson 95% confidence intervals, projected genotype proportions under Hardy-Weinberg equilibrium, and mapped the results to the 2023 CPIC drug-risk groups.
+**Design and data.** I analysed 1000 Genomes phase 3 Esan (ESN, 145 X chromosomes) and Yoruba (YRI, 164 X chromosomes), the combined African group (AFR, 1,003 X chromosomes), and gnomAD v4 African exomes (26,398 X chromosomes) and genomes (30,814 X chromosomes). The Nigerian estimates rest on 309 X chromosomes from two populations, Esan and Yoruba, and do not represent all Nigerian ethnic groups. I selected G6PD coding and splice variants with pathogenic or likely pathogenic ClinVar entries, added the established A and A- alleles, annotated variants with Ensembl VEP, estimated allele frequencies with Wilson 95% confidence intervals, projected genotype proportions under Hardy-Weinberg equilibrium, and mapped the results to the 2023 CPIC drug-risk groups.
 
-**Findings.** G6PD A- (rs1050828, c.202G>A) was the only deficient variant in ESN and YRI. It was present in 23/145 (15.9%, 95% CI 10.8-22.7) and 34/164 (20.7%, 15.2-27.6) X chromosomes, pooled 57/309 (18.4%, 14.5-23.1). The non-deficient A allele was present in 35.2% and 37.8%. Predicted deficiency was 9.2% in Esan and 12.5% in Yoruba, about 1 in 11 and 1 in 8 people. About 26.7% and 32.9% of females were predicted heterozygous, with an uncertain phenotype. In gnomAD African populations, A- was 13.1% in exomes and 11.6% in genomes, and other deficient variants added 0.45-0.67% to the allele frequency.
+**Findings.** G6PD A- (rs1050828, c.202G>A) was the only deficient variant in ESN and YRI. It was present in 23/145 (15.9%, 95% CI 10.8-22.7) and 34/164 (20.7%, 15.2-27.6) X chromosomes, pooled 57/309 (18.4%, 14.5-23.1). The non-deficient A allele was present in 35.2% and 37.8%. The predicted proportion of all people who are deficient, counting deficient males and homozygous deficient females, was 9.2% in Esan and 12.5% in Yoruba, about 1 in 11 and 1 in 8. These figures exclude heterozygous females, who were 26.7% and 32.9% of females and have an uncertain phenotype that needs quantitative testing. In gnomAD African populations, A- was 13.1% in exomes and 11.6% in genomes, and other deficient variants added 0.45-0.67% to the allele frequency.
 
-**Implications.** Standard-dose primaquine for P. vivax, tafenoquine, rasburicase, dapsone, methylene blue, pegloticase and toluidine blue should be preceded by G6PD testing where status is unknown. Single low-dose primaquine for P. falciparum is low risk and does not need testing. Heterozygous females need quantitative enzyme testing before high-risk drugs. This is a decision-support analysis from public data; it does not replace clinical validation or enzyme testing.
+**Implications.** Standard-dose primaquine for P. vivax, tafenoquine, rasburicase, dapsone, methylene blue, pegloticase and toluidine blue should be preceded by G6PD testing where status is unknown. Single low-dose primaquine for P. falciparum is low risk and does not need testing. Heterozygous females need quantitative enzyme testing before high-risk drugs. These estimates come from two Nigerian populations and need confirmation in larger, multi-ethnic cohorts. This is a decision-support analysis from public data; it does not replace clinical validation or enzyme testing.
 
 **Keywords:** G6PD deficiency, Nigeria, pharmacogenomics, primaquine, tafenoquine, rasburicase, dapsone, drug safety
 
@@ -106,7 +106,7 @@ Table 2. Predicted G6PD genotype proportions in Nigerian 1000 Genomes population
 | Yoruba (YRI) | 20.7% (15.2-27.6) | 20.7% | 4.3% | 32.9% | 12.5% |
 | Pooled Nigerian | 18.4% (14.5-23.1) | 18.4% | 3.4% | 30.1% | 10.9% |
 
-Note. Estimates assume Hardy-Weinberg equilibrium, a 1:1 sex ratio and that G6PD A- is the only deficient allele, which was true for ESN and YRI. Heterozygous females have variable enzyme activity because of X-linked mosaicism and need quantitative testing for clinical decisions.
+Note. Estimates assume Hardy-Weinberg equilibrium, a 1:1 sex ratio and that G6PD A- is the only deficient allele, which was true for ESN and YRI. Heterozygous females have variable enzyme activity because of X-linked mosaicism and need quantitative testing for clinical decisions. The all predicted deficient column counts deficient males and homozygous deficient females and excludes heterozygous females.
 
 ### What the map means for drug decisions
 
@@ -140,7 +140,7 @@ Table 4. Expected number of people in each G6PD group per 100,000 in Esan and Yo
 | Yoruba (YRI) | 20,732 | 4,298 | 32,867 | 12,515 |
 | Pooled Nigerian | 18,447 | 3,403 | 30,088 | 10,925 |
 
-Note. Values are rounded from the proportions in Table 2 and assume a population of 100,000 with a 1:1 sex ratio. They are planning estimates, not observed counts.
+Note. Values are rounded from the proportions in Table 2 and assume a population of 100,000 with a 1:1 sex ratio. They are planning estimates, not observed counts. The all predicted deficient column counts deficient males and homozygous deficient females and excludes heterozygous females.
 
 ## Discussion
 
