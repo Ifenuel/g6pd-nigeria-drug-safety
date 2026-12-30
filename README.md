@@ -1,4 +1,4 @@
-# G6PD testing before oxidant drugs in Nigeria: a genotype-guided decision map
+# G6PD testing before oxidant drugs in Nigeria: a genotype-guided decision map from Esan and Yoruba populations
 
 This repository contains the data, analysis code and manuscript for my study of G6PD variants in Nigerian populations and their implications for drug safety.
 
@@ -19,7 +19,7 @@ The main data sources are:
 
 - G6PD A- (rs1050828, c.202G>A) was the only deficient variant seen in the two Nigerian 1000 Genomes populations.
 - Its frequency was 23/145 (15.9%) in Esan and 34/164 (20.7%) in Yoruba. The pooled frequency was 57/309 (18.4%).
-- The predicted proportion of all people who are deficient was 9.2% in Esan and 12.5% in Yoruba, about 1 in 11 and 1 in 8.
+- The predicted proportion of all people who are deficient was 9.2% in Esan and 12.5% in Yoruba, about 1 in 11 and 1 in 8. This figure counts deficient males and homozygous deficient females and excludes heterozygous females.
 - About 26.7% of Esan and 32.9% of Yoruba females were predicted heterozygous, with a variable phenotype that needs quantitative enzyme testing.
 - In gnomAD African populations, other deficient variants were rare and together added about 0.45% to 0.67% to the deficient allele frequency.
 - The drug map follows CPIC: standard-dose primaquine, tafenoquine, rasburicase, dapsone, methylene blue, pegloticase and toluidine blue are high risk in deficient people; single low-dose primaquine for P. falciparum is low risk and can be used without testing.
@@ -54,4 +54,4 @@ The genotype proportions assume Hardy-Weinberg equilibrium, a 1:1 sex ratio and 
 
 ## Citation
 
-Awoyo, E. I. (2026). *G6PD testing before oxidant drugs in Nigeria: A genotype-guided decision map*. https://github.com/Ifenuel/g6pd-nigeria-drug-safety
+Awoyo, E. I. (2026). *G6PD testing before oxidant drugs in Nigeria: A genotype-guided decision map from Esan and Yoruba populations*. https://github.com/Ifenuel/g6pd-nigeria-drug-safety
