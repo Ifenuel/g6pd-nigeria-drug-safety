@@ -124,6 +124,24 @@ Note. Risk groups and doses follow the 2023 CPIC guideline (Gammal et al., 2023)
 
 Because the predicted prevalence of deficiency is high, about 1 in 11 Esan and 1 in 8 Yoruba people, a Nigerian hospital that uses high-risk drugs without testing will expose a substantial number of patients to avoidable haemolysis. At the same time, the low-risk placement of single low-dose primaquine means that malaria programmes can use this transmission-blocking dose without waiting for G6PD testing, provided the dose and indication match the guideline. The genotype map therefore supports selective testing: test before high-risk drugs, use quantitative testing for heterozygous females, and do not let G6PD status block single low-dose primaquine for P. falciparum.
 
+### A clinic pathway for testing
+
+Figure 4 turns Table 3 into a simple clinic pathway. The first step is to identify the oxidant drug and dose. Low-to-no-risk drugs, such as single low-dose primaquine for P. falciparum at 0.25 mg/kg, do not need a G6PD test. Medium-risk drugs, such as nitrofurantoin, need caution and monitoring for anaemia. High-risk drugs, such as standard-dose primaquine for P. vivax, tafenoquine, rasburicase or dapsone, need G6PD status before treatment. If status is unknown, test first. A normal result supports standard use. A predicted deficient genotype means avoid the high-risk drug and choose an alternative. A heterozygous female result is uncertain, so quantitative enzyme testing is needed before a high-risk drug.
+
+![Clinical decision pathway for G6PD testing before oxidant drugs](figures/fig4_decision_pathway.png)
+
+**Figure 4.** Clinical decision pathway for G6PD testing before oxidant drugs in Nigeria. The pathway follows the 2023 CPIC risk groups in Table 3. Low-to-no-risk drugs include single low-dose primaquine 0.25 mg/kg for P. falciparum, chloroquine, hydroxychloroquine, quinine and sulfamethoxazole. Medium-risk drugs include nitrofurantoin and primaquine 0.75 mg/kg or 45 mg once weekly for 8 weeks. High-risk drugs include standard-dose primaquine 0.25-0.5 mg/kg daily for 14 days, tafenoquine, rasburicase, dapsone, methylene blue, pegloticase and toluidine blue. The pathway is a triage aid and does not replace quantitative enzyme testing when the result will change treatment.
+
+Table 4. Expected number of people in each G6PD group per 100,000 in Esan and Yoruba populations.
+
+| Group | Deficient males | Homozygous deficient females | Heterozygous females | All predicted deficient |
+| --- | ---: | ---: | ---: | ---: |
+| Esan (ESN) | 15,862 | 2,516 | 26,692 | 9,189 |
+| Yoruba (YRI) | 20,732 | 4,298 | 32,867 | 12,515 |
+| Pooled Nigerian | 18,447 | 3,403 | 30,088 | 10,925 |
+
+Note. Values are rounded from the proportions in Table 2 and assume a population of 100,000 with a 1:1 sex ratio. They are planning estimates, not observed counts.
+
 ## Discussion
 
 ### What this paper changes
@@ -154,7 +172,7 @@ In conclusion, public genomic data place most predicted G6PD deficiency in Esan 
 
 **Consent for publication.** Not applicable.
 
-**Availability of data and materials.** All data and analysis scripts are available in the public GitHub repository: https://github.com/Ifenuel/g6pd-nigeria-drug-safety. The three figures can be regenerated with `scripts/make_figures.py`.
+**Availability of data and materials.** All data and analysis scripts are available in the public GitHub repository: https://github.com/Ifenuel/g6pd-nigeria-drug-safety. The four figures can be regenerated with `scripts/make_figures.py` and `scripts/make_decision_figure.py`.
 
 **Code availability.** Analysis and figure scripts are in the same repository under `scripts/`.
 
