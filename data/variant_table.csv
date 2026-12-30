@@ -1,0 +1,26 @@
+rsid,allele,class,position_GRCh38,ref,alt,HGVS_c,HGVS_p,ClinVar,consequence,ESN_alt_count,ESN_total,YRI_alt_count,YRI_total,AFR1000G_alt_count,AFR1000G_total,gnomADe_AFR_alt,gnomADe_AFR_total,gnomADg_AFR_alt,gnomADg_AFR_total
+rs34193178,,U,154532945,C,G,c.1186G>C,p.Asp396His,uncertain significance;likely benign;likely pathogenic,missense_variant,0,,0,,0,,93,26403,111,31043
+rs781948754,,U,154534108,C,T,c.697G>A,p.Val233Ile,uncertain significance;likely pathogenic,missense_variant,0,,0,,0,,4,26402,5,30842
+rs74575103,,U,154533586,C,T,c.992G>A,p.Arg331His,benign;likely pathogenic;pathogenic,missense_variant,0,,0,,0,,0,26403,1,31015
+rs76723693,,D,154533025,A,G,c.1106T>C,p.Leu369Pro,uncertain significance;likely pathogenic;pathogenic,missense_variant,0,145,0,164,10,1003,70,26401,142,31208
+rs5030872,,D,154534440,T,A,c.542A>T,p.Asp181Val,likely pathogenic;pathogenic;other,missense_variant,0,,0,,0,,23,26402,38,30751
+rs137852318,,D,154533596,C,G,c.982G>C,p.Asp328His,likely pathogenic;pathogenic;other,missense_variant,0,145,0,164,0,1003,2,26402,3,31124
+rs782754619,,U,154534348,T,C,c.634A>G,p.Met212Val,uncertain significance;likely pathogenic,missense_variant,0,,0,,0,,1,26390,2,30749
+rs137852328,,D,154534125,C,A,c.680G>T,p.Arg227Leu,uncertain significance;likely pathogenic;pathogenic;other,missense_variant,0,,0,,0,,1,26401,0,30904
+rs1191977862,,D,154535211,C,T,c.442G>A,p.Glu148Lys,likely pathogenic,missense_variant,0,,0,,0,,0,26397,1,30794
+rs5030868,G6PD Mediterranean,D,154534419,G,A,c.563C>T,p.Ser188Phe,uncertain significance;likely pathogenic;pathogenic;other,missense_variant,0,145,0,164,0,1003,8,26401,4,30815
+rs1557230573,,D,154535205,C,T,c.448G>A,p.Val150Ile,likely pathogenic,missense_variant,0,,0,,0,,1,26390,0,
+rs1557230213,,D,154534126,G,A,c.679C>T,p.Arg227Trp,likely pathogenic;pathogenic,missense_variant,0,,0,,0,,1,26398,0,30957
+rs398123546,,D,154532390,G,A,c.1498C>T,p.Arg500Cys,likely pathogenic;pathogenic,missense_variant,0,145,0,164,0,1003,6,26393,11,31171
+rs138687036,,D,154535963,G,A,c.241C>T,p.Arg81Cys,likely pathogenic;pathogenic,missense_variant,0,,0,,0,,0,26387,2,30951
+rs1000937138,,D,154536034,C,T,c.170G>A,p.Arg57Gln,likely pathogenic,missense_variant,0,,0,,0,,0,26380,1,31018
+rs782090947,,D,154535995,T,C,c.209A>G,p.Tyr70Cys,likely pathogenic;pathogenic,missense_variant,0,,0,,0,,1,26400,0,
+rs1557233915,,D,154547466,A,C,c.-9+2T>G,,pathogenic,splice_donor_variant,0,,0,,0,,0,,2,31251
+rs76645461,,D,154536156,A,G,c.143T>C,p.Ile48Thr,likely pathogenic;pathogenic;other,missense_variant,0,145,0,164,0,1003,1,26398,0,30821
+rs78478128,,D,154536168,G,C,c.131C>G,p.Ala44Gly,likely pathogenic;pathogenic;other,missense_variant,0,145,0,164,0,1003,1,26394,0,30754
+rs2070702973,,U,154546062,G,A,c.94C>T,p.His32Tyr,uncertain significance;likely pathogenic,missense_variant,0,,0,,0,,2,26398,0,
+rs782674059,,D,154536017,C,T,c.187G>A,p.Glu63Lys,likely pathogenic,missense_variant,0,,0,,0,,2,26396,2,30907
+rs1050828,G6PD A-,D,154536002,C,T,c.202G>A,p.Val68Met,uncertain significance;likely pathogenic;pathogenic;other;established risk allele,missense_variant,23,145,34,164,135,1003,3458,26398,3566,30814
+rs2070704766,,D,154546107,G,A,c.49C>T,p.Arg17Trp,likely pathogenic,missense_variant,0,,0,,0,,0,26396,1,30955
+rs979416826,,D,154535247,G,A,c.406C>T,p.Arg136Cys,likely pathogenic;pathogenic,missense_variant,0,,0,,0,,1,26399,0,
+rs1050829,G6PD A,A,154535277,T,C,c.376A>G,p.Asn126Asp,uncertain significance;likely benign;likely pathogenic;pathogenic;other;established risk allele,missense_variant,51,145,62,164,339,1003,8593,26401,9597,30652
