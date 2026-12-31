@@ -46,6 +46,7 @@ for short in pops:
     a_minus = 0
     other_d_freq = 0.0
     a_allele = 0
+    a_allele_n = 0
     u_count = 0
     for r in rows:
         k, n = counts(r, short)
@@ -62,6 +63,7 @@ for short in pops:
                 other_d_freq += k / n
         elif r['class'] == 'A':
             a_allele = k
+            a_allele_n = n
         elif r['class'] == 'U':
             u_count += k
     q = a_minus / n_all
@@ -77,7 +79,7 @@ for short in pops:
     summary.append(dict(pop=short, n_alleles=n_all, A_minus_count=a_minus, A_minus_freq=q,
         ci_low=lo, ci_high=hi, other_deficient_count=round(other_d, 1),
         total_deficient_count=round(a_minus + other_d, 1), total_deficient_freq=q_total,
-        total_ci_low=lt, total_ci_high=ht, G6PD_A_count=a_allele, G6PD_A_freq=a_allele / n_all,
+        total_ci_low=lt, total_ci_high=ht, G6PD_A_count=a_allele, G6PD_A_total=a_allele_n, G6PD_A_freq=a_allele / a_allele_n,
         uncertain_count=u_count, predicted_deficient_males=male_def,
         predicted_deficient_females_homozygous=fem_hom,
         predicted_heterozygous_females=fem_het, predicted_all_deficient=total_def))
@@ -88,14 +90,37 @@ with open('data/population_summary.csv', 'w', newline='') as f:
     w.writerows(summary)
 
 s = {x['pop']: x for x in summary}
+groups = {p: (x['A_minus_count'], x['n_alleles']) for p, x in s.items()}
+
+def minus(name, *subs):
+    return (groups[name][0] - sum(groups[q][0] for q in subs),
+            groups[name][1] - sum(groups[q][1] for q in subs))
+
+groups['non-ESN_1000G_AFR'] = minus('AFR_1000G', 'ESN')
+groups['non-YRI_1000G_AFR'] = minus('AFR_1000G', 'YRI')
+groups['non-Nigerian_1000G_AFR'] = minus('AFR_1000G', 'ESN', 'YRI')
+groups['Pooled_Nigerian'] = (
+    groups['ESN'][0] + groups['YRI'][0],
+    groups['ESN'][1] + groups['YRI'][1])
+
+pairs = [
+    ('ESN', 'YRI'),
+    ('ESN', 'non-ESN_1000G_AFR'),
+    ('YRI', 'non-YRI_1000G_AFR'),
+    ('Pooled_Nigerian', 'non-Nigerian_1000G_AFR'),
+    ('ESN', 'AFR_gnomAD_exome'),
+    ('YRI', 'AFR_gnomAD_exome'),
+    ('Pooled_Nigerian', 'AFR_gnomAD_exome'),
+    ('Pooled_Nigerian', 'AFR_gnomAD_genome'),
+]
 comp = []
-for p1, p2 in [('ESN', 'YRI'), ('ESN', 'AFR_gnomAD_exome'), ('YRI', 'AFR_gnomAD_exome'),
-               ('ESN', 'AFR_1000G'), ('YRI', 'AFR_1000G')]:
-    x, y = s[p1], s[p2]
-    a, b = x['A_minus_count'], x['n_alleles'] - x['A_minus_count']
-    c, d = y['A_minus_count'], y['n_alleles'] - y['A_minus_count']
-    comp.append(dict(pop1=p1, pop2=p2, count1=a, n1=x['n_alleles'], count2=c, n2=y['n_alleles'],
-                     fisher_p=fisher(a, b, c, d)))
+for p1, p2 in pairs:
+    k1, n1 = groups[p1]
+    k2, n2 = groups[p2]
+    note = ('Descriptive only (1000 Genomes overlap)' if p2 == 'AFR_gnomAD_genome'
+            else 'Independent')
+    comp.append(dict(pop1=p1, pop2=p2, count1=k1, n1=n1, count2=k2, n2=n2,
+                     fisher_p=fisher(k1, n1-k1, k2, n2-k2), note=note))
 with open('data/comparisons.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(comp[0].keys()))
     w.writeheader()
@@ -107,3 +132,51 @@ for x in summary:
           'all predicted deficient', f"{x['predicted_all_deficient']:.3f}")
 for c in comp:
     print(c['pop1'], 'vs', c['pop2'], 'P =', f"{c['fisher_p']:.4g}")
+
+def save(path, data):
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(data[0].keys()))
+        w.writeheader()
+        w.writerows(data)
+
+frequencies = []
+for r in rows:
+    for pop in pops:
+        k, n = counts(r, pop)
+        if not n:
+            continue
+        lo, hi = wilson(k, n)
+        frequencies.append(dict(rsid=r['rsid'], pop=pop, alt_count=k, total=n,
+                                frequency=k/n, wilson_low=lo, wilson_high=hi,
+                                clopper_pearson_upper_if_zero=(1-0.025**(1/n)) if k == 0 else ''))
+save('data/variant_frequencies.csv', frequencies)
+
+projections = []
+for pop in ['ESN', 'YRI', 'Pooled_Nigerian']:
+    k, n = groups[pop]
+    q = k/n
+    lo, hi = wilson(k, n)
+    funcs = {
+        'deficient_males': lambda x: x,
+        'homozygous_deficient_females': lambda x: x*x,
+        'heterozygous_females': lambda x: 2*x*(1-x),
+        'females_with_at_least_one_deficient_allele': lambda x: x*x + 2*x*(1-x),
+        'all_completely_deficient': lambda x: (x+x*x)/2,
+    }
+    for name, fn in funcs.items():
+        projections.append(dict(pop=pop, genotype=name, estimate=fn(q),
+                                ci_low=fn(lo), ci_high=fn(hi)))
+save('data/genotype_projections.csv', projections)
+
+sensitivity = []
+for pop in pops:
+    extra = 0.0
+    for r in rows:
+        k, n = counts(r, pop)
+        if r['class'] == 'U' and n:
+            extra += k/n
+    primary = s[pop]['total_deficient_freq']
+    sensitivity.append(dict(pop=pop, primary_deficient_frequency=primary,
+                            uncertain_variant_frequency=extra,
+                            including_uncertain_variants=primary+extra))
+save('data/sensitivity_analysis.csv', sensitivity)

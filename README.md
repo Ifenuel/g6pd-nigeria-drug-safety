@@ -1,4 +1,4 @@
-# G6PD testing before oxidant drugs in Nigeria: a genotype-guided decision map from Esan and Yoruba populations
+# G6PD Testing Before Oxidant Drugs in Nigeria: A Genotype-Guided Pharmacogenomic Decision Map
 
 This repository contains the data, analysis code and manuscript for my study of G6PD variants in Nigerian populations and their implications for drug safety.
 
@@ -17,24 +17,28 @@ The main data sources are:
 
 ## Main findings
 
-- G6PD A- (rs1050828, c.202G>A) was the only deficient variant seen in the two Nigerian 1000 Genomes populations.
-- Its frequency was 23/145 (15.9%) in Esan and 34/164 (20.7%) in Yoruba. The pooled frequency was 57/309 (18.4%).
-- The predicted proportion of all people who are deficient was 9.2% in Esan and 12.5% in Yoruba, about 1 in 11 and 1 in 8. This figure counts deficient males and homozygous deficient females and excludes heterozygous females.
-- About 26.7% of Esan and 32.9% of Yoruba females were predicted heterozygous, with a variable phenotype that needs quantitative enzyme testing.
-- In gnomAD African populations, other deficient variants were rare and together added about 0.45% to 0.67% to the deficient allele frequency.
-- The drug map follows CPIC: standard-dose primaquine, tafenoquine, rasburicase, dapsone, methylene blue, pegloticase and toluidine blue are high risk in deficient people; single low-dose primaquine for P. falciparum is low risk and can be used without testing.
-- A clinic pathway turns the drug map into a testing flow, and Table 4 gives expected group counts per 100,000 people for planning.
+- G6PD A- (rs1050828, c.202G>A) was the only deficient variant seen in the two Nigerian 1000 Genomes populations: 23/145 (15.9%) in Esan and 34/164 (20.7%) in Yoruba.
+- Across both Nigerian groups, the frequency was 57/309 (18.4%), compared with 78/694 (11.2%) in the other 1000 Genomes African populations (Fisher's exact P = 0.0026).
+- The predicted proportion of all people with complete genetic deficiency was 9.2% in Esan and 12.5% in Yoruba.
+- The predicted proportion of females carrying at least one deficient allele was 29.2% in Esan, 37.2% in Yoruba and 33.5% across both groups.
+- The drug map follows the 2023 CPIC guideline.
+
+## Revision
+
+Variants are now annotated on the MANE Select transcript NM_001042351.3 (ENST00000393562.10). One splice-donor variant, rs1557233915, is upstream of this transcript and retains its annotation on ENST00000369620.6, as noted in the supplementary material. This revision also removes overlapping groups from the primary Fisher exact comparisons, uses each variant's own denominator, and adds confidence intervals for the predicted Nigerian genotype proportions.
 
 ## Files
 
-- `manuscript.md`: full manuscript text.
-- `data/variant_table.csv`: every G6PD variant analysed, with allele counts and frequencies.
-- `data/population_summary.csv`: allele frequencies, confidence intervals and predicted genotype proportions.
-- `data/comparisons.csv`: Fisher exact comparisons between populations.
-- `scripts/analysis.py`: allele frequencies, confidence intervals, genotype projections and statistical comparisons from `variant_table.csv`.
-- `scripts/make_figures.py`: creates the first three manuscript figures from the CSV tables.
-- `scripts/make_decision_figure.py`: creates the clinic pathway figure directly from the CPIC risk groups.
-- `requirements.txt`: Python packages needed for the scripts.
+- `manuscript.md`: revised manuscript.
+- `supplementary.md`: complete variant catalog and statistical comparisons.
+- `data/variant_table.csv`: the 25 G6PD variants analysed, with annotations and allele counts.
+- `data/variant_frequencies.csv`: allele frequencies and 95% confidence intervals for each variant.
+- `data/population_summary.csv`: population summary statistics.
+- `data/comparisons.csv`: Fisher exact comparisons of G6PD A-.
+- `data/genotype_projections.csv`: predicted genotype proportions in the Nigerian groups, with confidence intervals.
+- `data/sensitivity_analysis.csv`: results when uncertain ClinVar variants are included.
+- `scripts/analysis.py`: computes all summary tables from `data/variant_table.csv`.
+- `scripts/make_figures.py`: draws the three manuscript figures.
 
 ## Reproducing the analysis
 
@@ -43,15 +47,14 @@ From the repository root:
 ```bash
 python3 scripts/analysis.py
 python3 scripts/make_figures.py
-python3 scripts/make_decision_figure.py
 ```
 
-The scripts require Python 3 with matplotlib and numpy. The figures are written to `figures/`.
+The analysis starts from the allele counts in `data/variant_table.csv`; it does not download the original database records again.
 
 ## Notes on interpretation
 
-The genotype proportions assume Hardy-Weinberg equilibrium, a 1:1 sex ratio and random mating. They are population projections from allele counts, not individual diagnoses. Heterozygous females have variable G6PD activity because of X-linked mosaicism, so quantitative enzyme testing is needed when a high-risk drug is considered. The 1000 Genomes sample is small and includes only two Nigerian populations, Esan and Yoruba. gnomAD African data include people of African ancestry from several regions.
+The genotype proportions assume Hardy-Weinberg equilibrium, a 1:1 sex ratio and random mating. They are population projections from allele counts, not individual diagnoses. The Nigerian sample includes only Esan and Yoruba populations. gnomAD v4 African genomes include 1000 Genomes samples, so the comparison with those genomes is descriptive.
 
 ## Citation
 
-Awoyo, E. I. (2026). *G6PD testing before oxidant drugs in Nigeria: A genotype-guided decision map from Esan and Yoruba populations*. https://github.com/Ifenuel/g6pd-nigeria-drug-safety
+Awoyo, E. I. (2026). *G6PD Testing Before Oxidant Drugs in Nigeria: A Genotype-Guided Pharmacogenomic Decision Map*. https://github.com/Ifenuel/g6pd-nigeria-drug-safety
